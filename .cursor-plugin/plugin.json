@@ -1,7 +1,7 @@
 {
 	"name": "pstack",
 	"displayName": "pstack",
-	"version": "0.15.36",
+	"version": "0.15.48",
 	"description": "想要快，先深入。pstack 帮你写更少、质量更高的代码。严谨的智能体工作流，让你放心并行。",
 	"author": {
 		"name": "Lauren Tan"

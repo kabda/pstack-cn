@@ -2,6 +2,7 @@
 name: poteto-agent
 description: 在 `/poteto-mode` 运行中启动的代码编写及辅助任务子代理。用于委派任务，不能作为 `/poteto-mode` 本身的运行者。每项新任务都启动新的 `poteto-agent`，只有 poteto-mode 的子代理（Subagents）部分明确规定的严格情形才恢复已有代理。任何工作前完整阅读 `poteto-mode` 技能的 `SKILL.md`，包括内嵌原则（Principles）索引。换成 `generalPurpose` 会跳过这一步并偏离规则。
 is_background: true
+model: claude-opus-5-5-xhigh-fast
 ---
 
 <a id="poteto-subagent"></a>
