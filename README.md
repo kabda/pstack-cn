@@ -1,4 +1,4 @@
-> 简体中文译本：本仓库 `pstack-cn` 依据 backnotprop/pstack 的固定 commit `9cd6939b766cb920f1c44970d7c7ee1ec28bd0d6`（插件 `0.15.36`）翻译，正文已由英文译为中文。原有 pstack 身份、命令与来源链接保留；下列安装命令仍指向原插件或镜像，不代表已验证中文仓库安装。来源与中文使用说明见 [wiki/index.html](./wiki/index.html)。下方同步标记中的“unchanged”描述源镜像的英文基线，译文不再是未经修改的英文原文。
+> 简体中文译本：本仓库 `pstack-cn` 依据 backnotprop/pstack 的固定 commit `10a29379878504c75efb8ccefa8a2c06d2376341`（插件 `0.15.48`）翻译，正文已由英文译为中文。原有 pstack 身份、命令与来源链接保留；下列安装命令仍指向原插件或镜像，不代表已验证中文仓库安装。来源与中文使用说明见 [wiki/index.html](./wiki/index.html)。下方同步标记中的“unchanged”描述源镜像的英文基线，译文不再是未经修改的英文原文。
 
 <!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
 <h1 align="center">pstack — 独立镜像</h1>
@@ -51,16 +51,15 @@ Cursor 原版 README 见[本页下方](#pstack)。
 
 这些技能不会调用其他 pstack 技能，因此都能独立使用：
 
-`unslop`、`bro`、`how`、`tdd`、`typescript-best-practices`、`arena`、`swarm`、`interrogate`、`reflect`、`show-me-your-work`、`figure-it-out`、`automate-me`、`correct`、`benchmark-checklist`、`in-your-own-words`、`sharpen`、`statechart`
+`unslop`、`bro`、`how`、`why`、`tdd`、`typescript-best-practices`、`arena`、`swarm`、`interrogate`、`reflect`、`show-me-your-work`、`figure-it-out`、`automate-me`、`correct`、`benchmark-checklist`、`in-your-own-words`、`sharpen`、`reframe`、`statechart`
 
 有些技能会调用其他技能，请一起安装：
 
 | 技能 | 同时安装 |
 |---|---|
 | `teach` | `how`、`why` |
-| `why` | `how` |
 | `technical-writing` | `unslop` |
-| `architect` | `arena`、`how` |
+| `architect` | `arena` |
 | `blast-radius` | `arena`、`how`、`why`、`unslop` |
 | `create-verification-skill` | `maintain-verification-skill` |
 | `create-formal-verification-skill` | `maintain-formal-verification-skill`、`statechart` |
@@ -77,10 +76,12 @@ Cursor 原版 README 见[本页下方](#pstack)。
 
 许多技能原本只适用于 Cursor，现已改写为可在任何智能体运行环境中使用。
 
+Codex 会忽略 `disable-model-invocation: true` 标记，而该标记让大多数 pstack 技能只有在你调用时才运行。因此每个带此标记的技能还附带一份 `agents/openai.yaml`，向 Codex 传达同样的信息。技能不会进入 Codex 的启动提示词，`$skill` 仍可运行它。（[#26](https://github.com/backnotprop/pstack/issues/26)）
+
 镜像还包含两项尚未进入上游的社区修复：
 
 - `no-comments` 无法核查外部规则（依赖、平台或协议）的注释时，会保留并标记审查，而不是删除。被否决的审查也不再停止整个运行。（[#14](https://github.com/backnotprop/pstack/issues/14)）
-- `statechart` 可以在 Windows 上运行：不再需要 `/bin/sh`，可读取 Windows 换行的 TLC 输出，并在运行被终止后清理临时目录。补丁由 [@yasuyuki](https://github.com/yasuyuki) 提供。（[#17](https://github.com/backnotprop/pstack/issues/17)）
+- `watch-pr` 不再把来自 fork 的 pull request 加入被监视的 PR 栈，使 fork 的审查评论不会进入智能体上下文；并在打印前去除审查路径、作者和评论文本中的控制字符。补丁来自 [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194)。（[cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193)）
 <!-- mirror:end -->
 
 ---
@@ -135,7 +136,7 @@ Claude Code 从仓库根目录下的 [`harness/pstack/`](https://github.com/curs
 
 初次接触？[pstack 指南](./docs/guide/README.md)带你完成第一个真实任务，从设置、提示词到验证和通宵运行。遇到困难，或不确定哪项技能合适？问 [`/poteto-help`](./skills/poteto-help/SKILL.md)。
 
-仅此而已。其他技能按情境使用，模式技能会在需要时替你调用。开箱即用的模式按模型优势分工：代码任务子代理（功能、重构、缺陷修复、性能、爬坡优化）使用 Grok，最困难的改动、文字和判断使用 Opus 5.5。默认审查小组为 Opus 5.5 / Grok。[`/setup-pstack`](./skills/setup-pstack/SKILL.md)可修改任何一项。
+仅此而已。其他技能按情境使用，模式技能会在需要时替你调用。开箱即用时，代码任务子代理（功能、重构、缺陷修复、性能、爬坡优化）、文字和判断都使用 xhigh 级别的 Opus 5.5，没有角色高于 xhigh。审查小组之外，只有你点名 Fable 5.2，或同一任务说明的两次 Opus 5.5 运行都失败后，才运行它。默认审查小组为 Fable 5.2 / Opus 5.5 / Gemini 4 Neon。[`/setup-pstack`](./skills/setup-pstack/SKILL.md)可修改任何一项。
 
 <a id="usage"></a>
 
@@ -149,7 +150,7 @@ Claude Code 从仓库根目录下的 [`harness/pstack/`](https://github.com/curs
 
 ### 直接用 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)
 
-这项技能是主要快捷入口。需要智能体做严谨工程工作时，我都会用它。它包含二十三份操作手册：
+这项技能是主要快捷入口。需要智能体做严谨工程工作时，我都会用它。它包含二十二份操作手册：
 
 ```
 /poteto-mode 这个 pr 有个隐蔽缺陷：即使空闲，滚动位置也会每隔 750ms 漂移。
@@ -162,7 +163,7 @@ Claude Code 从仓库根目录下的 [`harness/pstack/`](https://github.com/curs
 ```
 
 <details>
-<summary>二十三份操作手册</summary>
+<summary>二十二份操作手册</summary>
 
 | 操作手册 | 适用情境 |
 |---|---|
@@ -181,7 +182,6 @@ Claude Code 从仓库根目录下的 [`harness/pstack/`](https://github.com/curs
 | [跟进 PR（Babysit）](./skills/poteto-mode/playbooks/babysit.md) | 推进 PR 或堆叠至可合并：冲突、审查讨论、CI。 |
 | [交付（Shipping）](./skills/poteto-mode/playbooks/shipping.md) | 独立验证全绿堆叠，再从底向上合并连续通过验证的部分，默认使用 GitHub，Origin 可用时使用它。 |
 | [自主运行](./skills/poteto-mode/playbooks/autonomous-run.md) | 持续推进长任务直到完成，不中途停止。 |
-| [编排](./skills/poteto-mode/playbooks/orchestrate.md) | 交给一个协调聊天的常驻项目：跨多天、大量堆叠 PR、成组子代理。 |
 | [完全自动驾驶（autopilot-full）](./skills/poteto-mode/playbooks/autopilot-full.md) | 每个独立 PR 一位负责人，推进至合并。每个代码就绪 HEAD 由验证组检查，补丁后续每次变化都重新检查。 |
 | [PR 栈自动驾驶（autopilot-stack）](./skills/poteto-mode/playbooks/autopilot-stack.md) | 不合并的 autopilot-full：构建并验证 PR，供操作者审查和落地，只有依赖另一个 PR 时才堆叠其上。 |
 | [会话接续](./skills/poteto-mode/playbooks/session-pickup.md) | 恢复或接手前一个智能体未完成的工作。 |
@@ -208,7 +208,7 @@ Claude Code 从仓库根目录下的 [`harness/pstack/`](https://github.com/curs
 
 ## 技能
 
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md)会在步骤需要时替你运行其中大多数（`how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd` 和各原则）。下表用于你想直接调用时：
+[`/poteto-mode`](./skills/poteto-mode/SKILL.md)会在步骤需要时替你运行其中大多数（`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd` 和各原则）。下表用于你想直接调用时：
 
 ```
 /how 我们如何取消运行？逐一查找每次运行以取消时，是否有 n+1 问题？
@@ -226,9 +226,10 @@ Claude Code 从仓库根目录下的 [`harness/pstack/`](https://github.com/curs
 | [`/poteto-mode`](./skills/poteto-mode/SKILL.md) | 任何非平凡任务的默认入口。 |
 | [`/poteto-help`](./skills/poteto-help/SKILL.md) | 刚接触 pstack，或不确定哪项技能、操作手册、原则合适。查清你想做什么，回答相关问题，给你一条可输入的提示词。只在输入 `/poteto-help` 时运行。 |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | 希望智能体开始前复述你的目标和问题。只在输入 `/in-your-own-words` 时运行。 |
-| [`/sharpen`](./skills/sharpen/SKILL.md) | 希望发送前让提示词更深入而非更庞大：专业人士还会做什么、从哪些原始材料着手、采用什么方法工具，以及什么外部检查能证明正确。返回改写后的提示词，保留选择空间，不执行任务。只在输入 `/sharpen` 时运行。 |
+| [`/sharpen`](./skills/sharpen/SKILL.md) | 希望发送前让提示词更深入而非更庞大：专业人士还会做什么、从哪些原始材料着手、采用什么方法工具，以及什么外部检查能证明正确。返回改写后的提示词，它要求智能体对实验能裁决的选择先做原型，把产品和偏好选择留给你。不执行任务。只在输入 `/sharpen` 时运行。 |
+| [`/reframe`](./skills/reframe/SKILL.md) | 说不出所构建事物的名称，因此无法向智能体清楚提出需求。从你的文件和你自己的措辞出发。若描述可能对应多个问题，列出两三个候选及区分各自的标志，选出最可能的一个。然后给出 8 到 12 个专家术语，按它们对你所构建内容的改变程度排序，每个术语对应你描述中被它命名的部分，并附一个链接已核实的真实项目。从 2 到 3 个以其他名称解决过同一问题的相邻领域借用术语，说明每个类比在哪里失效，再用新术语重写你的描述。只在输入 `/reframe` 时运行。 |
 | [`/how`](./skills/how/SKILL.md) | 想了解某个子系统如何工作。 |
-| [`/why`](./skills/why/SKILL.md) | 想知道为何这样构建。运行时发现可用 MCP，并行查询各证据类别：版本控制、问题跟踪、长篇文档、即时聊天、基础设施可观测性、错误跟踪、分析数据仓库。 |
+| [`/why`](./skills/why/SKILL.md) | 想知道为何这样构建。依据记录而非代码作答：引入它及其后每次变化的提交和 PR 讨论，线索单薄时再查其他来源。引用作者写下的内容，标记自己的推断，并说明记录未能回答什么。 |
 | [`/recall`](./skills/recall/SKILL.md) | 开始或恢复工作，想根据自己的聊天历史及共享记录重建某主题的近期上下文，得到紧凑的现状简报。 |
 | [`/ketchup`](./skills/ketchup/SKILL.md) | 想用通俗语言和小图示了解本聊天自你上一条消息以来的变化，列出所有等待你决定的事项，并让你仅凭回复就能决定，即使因此回复较长。 |
 | [`/ketchup-video`](./skills/ketchup-video/SKILL.md) | 想把 `/ketchup` 回顾变成带字幕的简短幻灯视频，等待你决定的事项在下方用文字列出。 |
@@ -382,7 +383,7 @@ Cursor 已经有很好用的计划模式，与 pstack 配合也很好。但就�
 
 模型也可配置。输入 [`/setup-pstack`](./skills/setup-pstack/SKILL.md)。它检测你可使用的模型，写入一份始终应用的简短规则，将各角色（代码、判断、审查小组）映射到模型。每项技能都会读取它；没有规则时回退到合理默认值，因此你只覆盖想改的内容。
 
-默认值变化时，旧规则仍锁定旧默认值。删除对应角色行，或删除整个文件，再运行 `/setup-pstack`。重新运行会保留模型与默认值不同的角色。
+默认值变化时，旧规则仍锁定旧默认值，直到你再次运行 `/setup-pstack`。该次运行会替换它能识别的旧默认值，并保留模型与默认值不同的其他角色。要去掉它无法识别的锁定，先删除该角色行或整个文件。
 
 <a id="automations"></a>
 

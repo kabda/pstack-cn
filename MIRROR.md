@@ -48,6 +48,12 @@
 
    以现有编辑相同的方式改写新匹配项。`skills/poteto-mode/SKILL.md` 的“运行环境（Harness）”部分列出了映射。
 
+   然后为 Codex 加上仅显式调用标记。Codex 忽略 `disable-model-invocation: true`，改为读取 `agents/openai.yaml`，因此该脚本为每个带标记的技能写入此文件，并移除它为失去标记的技能所写的文件：
+
+   ```bash
+   python3 mirror-assets/codex-policy.py
+   ```
+
 4. 在 `SYNC-LOG.md` 顶部添加一行，包含日期、上游版本和结果。即使上游没有变化，也应记录。
 
 5. 推送两个分支：
