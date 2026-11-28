@@ -25,7 +25,7 @@ disable-model-invocation: true
 
 1. 陈述完成谓词，以及工作群必须返回的产物或报告。
 2. 选择组织方式。可以分片，可以让 N 个工作者根据相同任务说明竞赛，也可以混合两者。若采用竞赛或混合方式，在启动前声明 `first pass`（首个通过）、`rank all`（全部排序）或 `best-of`（择优）。
-3. 从 pstack 设置文件中的 `swarm workers` 行选择工作者模型（Cursor 为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 为 `~/.claude/rules/pstack-models.md`，其他智能体运行环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，使用 `grok-4.7-xhigh-fast`。值为 `auto` 或 `inherit-parent` 时，省略 `model`，使工作者继承父模型。如果子代理工具拒绝某个 slug，使用默认值并说明。如果默认值也被拒绝，就从错误消息或运行环境模型列表中，选同系列最接近的有效 slug。模型竞赛应提前列明每个参赛分支的模型。根据 **poteto-mode** 技能的“子代理”部分，为每个子代理选择适合任务的推理级别以及快速或标准速度。
+3. 从 pstack 设置文件中的 `swarm workers` 行选择工作者模型（Cursor 为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 为 `~/.claude/rules/pstack-models.md`，其他智能体运行环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，使用 `claude-opus-5-5-high-fast`。值为 `auto` 或 `inherit-parent` 时，省略 `model`，使工作者继承父模型。如果子代理工具拒绝某个 slug，使用默认值并说明。如果默认值也被拒绝，就从错误消息或运行环境模型列表中，选同系列最接近的有效 slug。模型竞赛应提前列明每个参赛分支的模型。根据 **poteto-mode** 技能的“子代理”部分，为每个子代理选择适合任务的推理级别。
 4. 工作者需要写入时，为每个工作者提供独立的可写输出。验证或测量提交时，每份任务说明都要给出精确 SHA。测量任务说明还应指定方法（样本数量、一个样本的定义、顺序）。工作者在结果中记录这两项。
 
 <a id="phase-b-fan-out"></a>

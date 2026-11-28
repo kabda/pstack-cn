@@ -18,7 +18,7 @@ disable-model-invocation: true
 
 1. 说明每个候选方案要产出的产物。
 2. 制定评分标准，用 3–6 项具体、可评分的条件说明*这项*任务怎样才算成功。这是阶段 D 选择者的工具；候选方案只看到任务。
-3. 选择执行者。使用 pstack 设置文件的 `arena runners` 行（Cursor 为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 为 `~/.claude/rules/pstack-models.md`，其他智能体运行环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，默认分别使用一个 `claude-opus-5-5-xhigh` 和一个 `grok-4.7-xhigh-fast`。该行的 `auto` 或 `inherit-parent` 条目代表父模型，因此省略其 `model`。如果子代理工具拒绝某个配置条目，该席位改用所属系列的默认模型，并说明。系列按前缀划分：`claude-*` 是一组，`grok-*` 与 `cursor-grok-*`、`composer-*` 是一组。其他前缀（如 `gpt-*`）各自为一组。被拒绝的 `composer-*` 条目改用 `grok-4.7-xhigh-fast`。如果系列没有默认值，或子代理工具拒绝该默认值，从错误消息或运行环境模型列表中选同系列最接近的有效 slug；没有可选项时取消该席位并说明。如果取消后不足两个执行者，就补至两个；但该行本来只有一个条目时，补至一个即可。新增执行者使用剩余执行者的模型；若一个都不剩，则省略 `model` 以使用父模型，并说明。竞技场覆盖多个设计方向时，启动更多执行者。工作主要受生成量而非判断质量限制时，可让同一模型运行 N 次。根据 **poteto-mode** 技能的“子代理”部分，为每个子代理选择适合任务的推理级别以及快速或标准速度。
+3. 选择执行者。使用 pstack 设置文件的 `arena runners` 行（Cursor 为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 为 `~/.claude/rules/pstack-models.md`，其他智能体运行环境为 `~/.agents/pstack-models.md`），默认使用 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。`auto` 或 `inherit-parent` 条目代表父模型，因此省略 `model`，启动通用子代理（Cursor 中为 `generalPurpose`）。如果子代理工具拒绝某个 slug，从错误消息或运行环境模型列表中选同系列最接近的有效 slug；或者取消该席位，但保留至少两个执行者，并说明。系列按前缀划分，最长匹配优先：先去掉开头的 `cursor-`，再匹配 `claude-fable-*`、`claude-*`、`gemini-*`。其他 slug 的系列是其第一个连字符之前的文本。覆盖多个设计方向时，启动更多执行者。工作主要受生成量而非判断质量限制时，可让同一模型重复运行。根据 **poteto-mode** 技能的“子代理”部分，为每个子代理选择适合任务的推理级别。
 4. 根据 **separate-before-serializing-shared-state** 原则技能，为每个候选方案提供独立输出位置（尽可能使用 Git 工作树，否则为 `/tmp/arena-<slug>/candidate-<n>/`）。
 
 <a id="phase-b-fan-out"></a>
@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 ## 阶段 C：交叉评判
 
-阶段 B 所有候选方案完成后，从 pstack 设置文件的 `arena cross-judge pool` 行选择一个模型。文件或该行缺失时，从 `claude-opus-5-5-xhigh` 和 `grok-4.7-xhigh-fast` 中选择。启动一个只读评判子代理。按阶段 A 第 3 步定义的系列，评判者绝不能来自父模型的系列。按池中顺序，仅尝试其他系列的条目。`auto` 或 `inherit-parent` 条目代表父模型，因此绝不担任评判。使用默认池时，Claude 父模型选择 `grok-4.7-xhigh-fast`；其他系列的父模型先选 `claude-opus-5-5-xhigh`。如果子代理工具拒绝某条目，从错误消息或运行环境模型列表中，选择同一模型最接近推理级别或速度的有效 slug；没有则试下一条目。如果其他系列的所有条目均无法运行，用同样方法尝试默认池的其他系列条目。如果仍无可运行项，就跳过评判，在阶段 D 独自选择基础方案，并说明。如果不知道父模型是什么，按池顺序尝试真实 slug，并说明未执行系列检查。评判者看到评分标准和按路径标记的候选方案，逐项评分，推荐基础方案并说明理由。它与你在阶段 D 的阅读并行进行。候选方案仍在写入时，不要启动评判者。
+阶段 B 所有候选方案完成后，从 pstack 设置文件的 `arena cross-judge pool` 行（Cursor 为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 为 `~/.claude/rules/pstack-models.md`，其他智能体运行环境为 `~/.agents/pstack-models.md`）启动一个只读评判子代理，默认使用 `claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh`。评判者绝不能来自父模型的厂商；该项检查中 Fable 计为 Claude，因此使用第一个来自其他厂商的条目。`auto` 或 `inherit-parent` 条目代表父模型。如果不知道父模型是什么，使用第一个真实 slug，并说明未执行厂商检查。如果子代理工具拒绝某个 slug，从错误消息或运行环境模型列表中选同系列最接近的有效 slug，再试下一个同类条目；仍不行就跳过评判，并说明。你在阶段 D 阅读时，评判者按路径标记对每个候选方案逐项依据评分标准评分，并推荐基础方案。
 
 <a id="phase-d-pick-a-base"></a>
 
