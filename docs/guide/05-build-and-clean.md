@@ -66,7 +66,7 @@
 
 ## 提交前先清理
 
-[创建 PR 操作手册](../../skills/poteto-mode/playbooks/opening-a-pr.md)会在每次提交前对差异运行 `/deslop`，并对 PR 描述和提交正文使用 [`/unslop`](../../skills/unslop/SKILL.md)。`/deslop` 由 `cursor-team-kit` 插件提供，不属于 pstack。如果没有它，就用普通语言要求同样的结果：去掉复述代码的注释、无依据的防御检查、失效的兼容路径和无关改动。
+[创建 PR 操作手册](../../skills/poteto-mode/playbooks/opening-a-pr.md)会在每次提交前对差异运行 `/deslop`，poteto-mode 会对 PR 描述和提交正文使用 [`/unslop`](../../skills/unslop/SKILL.md)。`/deslop` 由 `cursor-team-kit` 插件提供，不属于 pstack。如果没有它，就用普通语言要求同样的结果：去掉复述代码的注释、无依据的防御检查、失效的兼容路径和无关改动。
 
 处理文字时，向 `/unslop` 提供目标及额外规则：
 

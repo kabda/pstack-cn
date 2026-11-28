@@ -34,7 +34,7 @@ poteto-mode 是一个人的风格，但底层操作手册、路由和模型角�
 /reflect 这花的时间太长了。记录我们学到的东西，避免下次重蹈覆辙。
 ```
 
-[`/reflect`](../../skills/reflect/SKILL.md)把对话记录交给三个并行审查者，再由综合者将提案分为 `Accepted`（接受）、`Rejected`（拒绝）和 `Backlog`（待办），在任何技能改动前等待你的批准。只有能改变未来决策的提案才值得批准。一次古怪会话只是个例，不是规则。
+[`/reflect`](../../skills/reflect/SKILL.md)阅读对话记录，只保留能改变未来智能体工作的教训，并将提案分为 `Accepted`（接受）、`Rejected`（拒绝）和 `Backlog`（待办）。在任何技能改动前等待你的批准。只有能改变未来决策的提案才值得批准。一次古怪会话只是个例，不是规则。
 
 <a id="fix-the-environment-with-correct"></a>
 
