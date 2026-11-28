@@ -7,7 +7,7 @@
 一个裁决覆盖一个补丁，全绿 CI 覆盖一个 head。第 4 步完整运行一次 swarm，之后仅重大改动才再运行。`playbooks/shipping.md` 的 patch-id 规则可延续某条验证通道的结果，而每个新 head 都需要自己的全绿 CI。
 
 1. **操作者的门禁优先。** 授权只覆盖队列中的项目，因此操作者指定由自己决定的项目，以及队列之外的 PR，都停在可合并状态。要求说明计划不等于准许开始。
-2. **每个 PR 创建一名负责人，把工作保存在替补者找得到的地方。** 整个计划只解析一次代码托管平台。默认使用 GitHub CLI（`gh`）。若 `command -v origin` 成功且 Origin 能解析仓库，所有 PR 操作都用 `origin pr`；否则继续用 `gh` 并记录回退。绝不要求 Graphite（`gt`）。每名负责人都是 Cursor 云端智能体，负责构建、按 `playbooks/opening-a-pr.md` 创建 PR、在真实交付物上证明改动、按 `playbooks/babysit.md` 跟进至全绿，并在第 4、5 步放行后合并。
+2. **每个 PR 创建一名负责人，把工作保存在替补者找得到的地方。** 整个计划只解析一次代码托管平台。默认使用 GitHub CLI（`gh`）。若 `command -v origin` 成功且 Origin 能解析仓库，所有 PR 操作都用 `origin pr`；否则继续用 `gh` 并记录回退。绝不要求 Graphite（`gt`）。每名负责人都是 Cursor 云端智能体，负责构建、按 `playbooks/opening-a-pr.md` 创建 PR、在真实交付物上证明改动、按 `playbooks/babysit.md` 跟进至全绿，并在第 4、5 步放行后合并。该操作手册要求报告变基之处，由负责人自行变基自己的分支，并用 `git push --force-with-lease` 发布。
 
    尽早创建 PR，让 CI 和机器人与工作并行。代码只有完成去套话处理，即 `cursor-team-kit` 插件的 `deslop` 技能（`/deslop`），以及 `/no-comments` 检查后才算就绪，因此完整 swarm 在成品代码上运行。随后 rebase 到当前主干，在自行证明之前报告代码就绪的 head，让验证在补丁实际落地的基线上运行。报告之后的每个 head，并在自行证明、CI 和 babysit 都完成后报告可合并。修复轮次保持该基线，除非主干产生冲突、破坏 CI，或已有已知并发改动落到了相同文件，因为每次 rebase 都会重启 CI。在代码就绪推送之前，以及之后每次需要验证器的推送之前，在已提交的 head 上运行仓库对改动路径要求的检查。
 

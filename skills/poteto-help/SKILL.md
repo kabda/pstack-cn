@@ -51,13 +51,13 @@ disable-model-invocation: true
 
 pstack 为 Cursor 构建，也支持在 Claude Code 中先 `/plugin marketplace add cursor/plugins`，再 `/plugin install pstack@cursor-plugins` 安装。那里每个命令加 `pstack:` 前缀，例如 `/pstack:poteto-mode`。[Claude Code 适配器](../../docs/harness/claude-code.md)映射 Cursor 名称；需要 Cursor 专有能力（例如 Bugbot 或 Automations）的步骤跳过，附一行说明。
 
-本镜像技能也可通过 `npx skills add backnotprop/pstack` 用于其他智能体运行环境，包括 Claude Code、Codex、Pi、OpenCode 等。[`poteto-mode`](../poteto-mode/SKILL.md) 的运行环境部分，将 Cursor 的子代理、提问、记录和设置路径映射为各环境自身形式。Custom Modes 是 Cursor 功能。
+本镜像技能也可通过 `npx skills add backnotprop/pstack` 用于其他智能体运行环境，包括 Claude Code、Codex、Pi、OpenCode 等。[`poteto-mode`](../poteto-mode/SKILL.md) 的运行环境部分，将 Cursor 的子代理、提问、记录和设置路径映射为各环境自身形式。Custom Modes 和 `/loop` 是 Cursor 功能。
 
 <a id="start-a-task-with-poteto-mode"></a>
 
 ## 用 `/poteto-mode` 开始任务
 
-`/poteto-mode` 根据任务选择操作手册，将步骤复制到待办清单，再按步骤需要调用其他技能。跳过步骤仍留在清单，标成 `skip: <reason>`。好的提示词说明目标及完成判断，不列技能，因为手写顺序容易丢弃或重排操作手册会保留的步骤。帮助写提示词前，先读 [`references/prompting.md`](references/prompting.md)。[指南第 2 页](../../docs/guide/02-poteto-mode.md)有示例。
+`/poteto-mode` 根据任务选择操作手册，将步骤复制到待办清单，再按步骤需要调用其他技能。好的提示词说明目标及完成判断，不列技能，因为手写顺序容易丢弃或重排操作手册会保留的步骤。帮助写提示词前，先读 [`references/prompting.md`](references/prompting.md)。[指南第 2 页](../../docs/guide/02-poteto-mode.md)有示例。
 
 `/poteto-mode` 是否持续生效，取决于用户如何启动：
 
@@ -78,6 +78,7 @@ pstack 为 Cursor 构建，也支持在 Claude Code 中先 `/plugin marketplace 
 | 严谨地完成任何非简单任务 | [`/poteto-mode`](../poteto-mode/SKILL.md) |
 | 开始前确认智能体理解目标和问题 | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | 发送前把提示词改得更深而非更大：顶尖专业人士会补什么、用哪些原始材料和方法、如何外部检验；返回提示词，不执行任务 | [`/sharpen`](../sharpen/SKILL.md) |
+| 学习所构建事物的专家术语，包括从相邻领域借用的术语，所有引用来源均已核实，并用这些术语重写其描述 | [`/reframe`](../reframe/SKILL.md) |
 | 了解代码现在如何工作，或新代码应放哪里 | [`/how`](../how/SKILL.md) |
 | 了解代码为什么这样设计，或某个数值从何而来 | [`/why`](../why/SKILL.md) |
 | 通过通俗讲解理解改动或子系统 | [`/teach`](../teach/SKILL.md) |
@@ -116,16 +117,15 @@ pstack 为 Cursor 构建，也支持在 Claude Code 中先 `/plugin marketplace 
 
 - `/how` 解释代码做什么，`/why` 解释原因，`/teach` 运行一个或两个并通俗讲结果。
 - `/arena` 向每个工作者发相同任务说明并合并优点；`/swarm` 将工作分片或组织竞赛，返回一份报告。
-- `/architect` 设计确定后立即实现。加“with checkpoint”（设检查点），才会在写代码前让人审查设计。
 - `/interrogate` 审查 diff；`/blast-radius` 找 diff 外的破坏，并证明使改动安全的关键事实。
 - `/recall` 重建近期多聊天上下文；`/ketchup` 仅覆盖本聊天自用户上一条消息以来的内容。恢复特定聊天或分支用会话接续（Session pickup）操作手册。
-- `/figure-it-out` 设计一次严谨执行。编排（Orchestrate）操作手册管理跨数天、多个 PR 的项目；自主运行（Autonomous run）操作手册把单项任务推进到结束条件。
+- `/figure-it-out` 设计一次严谨执行。自主运行（Autonomous run）操作手册把单项任务推进到结束条件。
 
 不属于 pstack 的内容：
 
 - `/deslop`、`control-cli`、`control-ui` 由 `cursor-team-kit` 插件提供。
 - `/loop`、`/create-skill` 是 Cursor 内置功能。
-- pstack 没有 `/orchestrate` 技能。编排（Orchestrate）是 `/poteto-mode` 的操作手册。斜杠菜单有 `/orchestrate`，说明来自其他插件。
+- pstack 没有 `/orchestrate` 技能。斜杠菜单有 `/orchestrate`，说明来自其他插件。
 
 <a id="playbooks-and-principles"></a>
 
@@ -140,7 +140,7 @@ pstack 为 Cursor 构建，也支持在 Claude Code 中先 `/plugin marketplace 
 - “full autopilot on this queue”运行 完全自动驾驶（Autopilot-full）；“autopilot, don't merge”运行 PR 栈自动驾驶（Autopilot-stack）。
 - “run the eval playbook”运行评估（Eval）。
 
-未使用 `/poteto-mode` 时，“babysit this pr”之类措辞可能转而触发 Cursor 自身完成同类工作的技能。[`poteto-mode`](../poteto-mode/SKILL.md) 的操作手册部分列出所有手册及使用时机。[指南第 6 页](../../docs/guide/06-verify-and-ship.md)涵盖创建、照看和落地 PR。
+未使用 `/poteto-mode` 时，“babysit this pr”之类措辞可能转而触发 Cursor 自身完成同类工作的技能。[`poteto-mode`](../poteto-mode/SKILL.md) 的操作手册部分列出所有手册。[指南第 6 页](../../docs/guide/06-verify-and-ship.md)涵盖创建、照看和落地 PR。
 
 pstack 没有规划技能。Cursor 的 Plan Mode 可与它配合。跨多个阶段或堆叠 PR 的工作，请 `/poteto-mode` 制定计划，会运行[多阶段计划操作手册](../poteto-mode/playbooks/multi-phase-plan.md)，它只写计划，不实现。设计问题先用原型（Prototype）操作手册或 `/architect` 在代码里确定。
 
