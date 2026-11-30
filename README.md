@@ -1,4 +1,4 @@
-> 简体中文译本：本仓库 `pstack-cn` 依据 backnotprop/pstack 的固定 commit `10a29379878504c75efb8ccefa8a2c06d2376341`（插件 `0.15.48`）翻译，正文已由英文译为中文。原有 pstack 身份、命令与来源链接保留；下列安装命令仍指向原插件或镜像，不代表已验证中文仓库安装。来源与中文使用说明见 [wiki/index.html](./wiki/index.html)。下方同步标记中的“unchanged”描述源镜像的英文基线，译文不再是未经修改的英文原文。
+> 简体中文译本：本仓库 `pstack-cn` 依据 backnotprop/pstack 的固定 commit `3d02484fd5f14d624160d7b07cefbffd5e667550`（插件 `0.15.49`）翻译，正文已由英文译为中文。原有 pstack 身份、命令与来源链接保留；下列安装命令仍指向原插件或镜像，不代表已验证中文仓库安装。来源与中文使用说明见 [wiki/index.html](./wiki/index.html)。下方同步标记中的“unchanged”描述源镜像的英文基线，译文不再是未经修改的英文原文。
 
 <!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
 <h1 align="center">pstack — 独立镜像</h1>
