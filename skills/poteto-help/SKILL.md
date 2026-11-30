@@ -100,7 +100,7 @@ pstack 为 Cursor 构建，也支持在 Claude Code 中先 `/plugin marketplace 
 | 使验证技能和功能映射重新与应用一致 | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | 形式化验证竞态、不变量或测试难覆盖的性质 | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | 覆盖代码变化后恢复形式化验证同步，并判断失败属于漂移还是缺陷 | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| 以 TLA+ 模型检查过的图，向 PM 或设计师展示用户所见，并给出到达每个违规状态的最短路径 | [`/statechart`](../statechart/SKILL.md) |
+| 把 TLA+ 模型或 Lean 4 证明展示为 Mermaid 图，并给出到达每处违规或未证明缺口的最短路径 | [`/statechart`](../statechart/SKILL.md) |
 | 报告性能数值或据此行动前核查测量 | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | 执行大型、横切改动，或人离开后回来审查的工作 | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | 执行中保留决策日志，事后审查 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
